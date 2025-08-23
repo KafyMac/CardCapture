@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.cardcapture"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 35
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -33,9 +33,16 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Temporarily disable minification for easier building
+            isMinifyEnabled = false
+            isShrinkResources = false
+            
+            // Use debug signing for now (change for production)
             signingConfig = signingConfigs.getByName("debug")
+        }
+        debug {
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }
